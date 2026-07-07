@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shree Ganesh | Portfolio (Atlas)</title>
+    <meta name="description" content="Portfolio of Shree Ganesh, an AI Engineer specializing in Machine Learning, Deep Learning, and AI Agent development. Explore projects, experiences, and publications.">
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // Inject typewriter words from server data
+        window.portfolioTypewriterWords = ["a JAVA Developer","a Python Developer"];
+    </script>
+</head>
+<body>
+
+    <!-- Sticky Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#hero" class="logo">
+                SG<span>.</span>
+            </a>
+            
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#certifications" class="nav-link">Certifications</a></li>
+                <li><a href="#publications" class="nav-link">Publications</a></li>
+                <li><a href="#contact" class="nav-link nav-cta">Let's Talk</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <canvas id="hero-canvas"></canvas>
+        <div class="container hero-grid">
+            <div class="hero-content reveal-left">
+                <span class="hero-subtitle">Welcome to my space</span>
+                <h1 class="hero-title">Hi, I&#39;m <span>Shree Ganesh</span></h1>
+                <div class="typing-container">
+                    I am <span id="typing-text"></span><span class="cursor"></span>
+                </div>
+                <p class="hero-desc">
+                    Java Developer with a strong foundation in Spring Boot, and backend application development. Skilled in developing, optimizing scalable applications and RESTful APIs. Experienced in working with DB, OOPs, to build efficient and reliable solutions. Eager to learn new technologies and To contribute innovative software development projects.
+
+                </p>
+                <div class="hero-buttons">
+                    
+                        <a href="#projects" class="btn btn-primary">
+                            View Projects
+                            
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            
+                        </a>
+                    
+                        <a href="#contact" class="btn btn-secondary">
+                            Get In Touch
+                            
+                        </a>
+                    
+                </div>
+                <div class="hero-social-buttons">
+                    
+                    <a href="https://www.linkedin.com/in/shree-ganesh-5b73182a2?utm_source=share&amp;utm_campaign=share_via&amp;utm_content=profile&amp;utm_medium=ios_app" target="_blank" class="btn btn-linkedin">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                        LinkedIn
+                    </a>
+                    
+                    <a href="https://github.com/shreeganeshaiengg-jpg" target="_blank" class="btn btn-github">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                        GitHub
+                    </a>
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=shreeganeshaiengg@gmail.com" target="_blank" class="btn btn-email">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        Email Me
+                    </a>
+                    <a href="https://wa.me/918610927831" target="_blank" class="btn btn-whatsapp">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" /><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" /></svg>
+                        WhatsApp
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hero-image-wrapper reveal-right">
+                <div class="hero-blob"></div>
+                <div class="hero-avatar">
+                    <img src="profile.jpg" alt="Shree Ganesh Profile Photo" style="width: 100%; height: 100%; object-fit: cover; object-position: top;">
+                </div>
+                
+                <!-- Floating Info Badges -->
+                
+                    <div class="floating-badge fb-1">
+                        <div class="fb-icon">⚙️</div>
+                        <div class="fb-info">
+                            <span class="fb-title">AI Projects</span>
+                            <span class="fb-val">MERN &amp; Python</span>
+                        </div>
+                    </div>
+                
+                    <div class="floating-badge fb-2">
+                        <div class="fb-icon">🎓</div>
+                        <div class="fb-info">
+                            <span class="fb-title">MIET ENGG COLLEGE</span>
+                            <span class="fb-val">B.Tech AI &amp; DS</span>
+                        </div>
+                    </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title reveal">About Me</h2>
+            <div class="reveal" style="max-width: 800px; margin: 0 auto; text-align: center; font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 50px;">
+                I&#39;m a passionate AI Engineer with deep expertise in designing, developing, and optimizing machine learning models and intelligent solutions. I thrive on building tools that automate manual actions, improve system performance, and extract actionable insights from data. Highly eager to learn and integrate emerging tools like Prompt Engineering and AI Agent systems.
+            </div>
+            
+            <div class="about-stats reveal">
+                
+                    <div class="stat-card">
+                        <div class="stat-num">8.2</div>
+                        <div class="stat-title">CGPA</div>
+                        <div class="stat-desc">MIET Engineering College</div>
+                    </div>
+                
+                    <div class="stat-card">
+                        <div class="stat-num">2</div>
+                        <div class="stat-title">Publications</div>
+                        <div class="stat-desc">Published Research Journals</div>
+                    </div>
+                
+                    <div class="stat-card">
+                        <div class="stat-num">4+</div>
+                        <div class="stat-title">Core Languages</div>
+                        <div class="stat-desc">Python, Java, React.js, Node.js</div>
+                    </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" style="background-color: var(--bg-secondary);" id="skills">
+        <div class="container">
+            <h2 class="section-title reveal">Technical Skills</h2>
+            <div class="skills-grid">
+                
+                
+                    <div class="skills-category reveal">
+                        <h3 class="category-title">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                            Languages
+                        </h3>
+                        <div class="chips-container">
+                            
+                                <span class="skill-chip">Python</span>
+                            
+                                <span class="skill-chip">Java</span>
+                            
+                                <span class="skill-chip">Node.js</span>
+                            
+                                <span class="skill-chip">HTML</span>
+                            
+                                <span class="skill-chip">Java Script</span>
+                            
+                        </div>
+                    </div>
+                
+                    <div class="skills-category reveal">
+                        <h3 class="category-title">
+                            <svg viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.3C.5 6.7.9 9.8 2.9 11.8c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.6z"/></svg>
+                            Tools &amp; Platforms
+                        </h3>
+                        <div class="chips-container">
+                            
+                                <span class="skill-chip">VS Code</span>
+                            
+                                <span class="skill-chip">GitHub</span>
+                            
+                                <span class="skill-chip">Claude</span>
+                            
+                                <span class="skill-chip">Copilot</span>
+                            
+                                <span class="skill-chip">Arduino IDE</span>
+                            
+                                <span class="skill-chip">Anti gravity</span>
+                            
+                                <span class="skill-chip">Colab</span>
+                            
+                                <span class="skill-chip">Gemini</span>
+                            
+                        </div>
+                    </div>
+                
+                    <div class="skills-category reveal">
+                        <h3 class="category-title">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C9.24 2 7 3.79 7 6v12c0 2.21 2.24 4 5 4s5-1.79 5-4V6c0-2.21-2.24-4-5-4zm0 2c1.66 0 3 .9 3 2s-1.34 2-3 2-3-.9-3-2 1.34-2 3-2zm0 14c-1.66 0-3-.9-3-2v-1.1c.82.66 1.88 1.1 3 1.1s2.18-.44 3-1.1V16c0 1.1-1.34 2-3 2zm0-4.5c-1.66 0-3-.9-3-2V10.4c.82.66 1.88 1.1 3 1.1s2.18-.44 3-1.1v1.1c0 1.1-1.34 2-3 2z"/></svg>
+                            Databases
+                        </h3>
+                        <div class="chips-container">
+                            
+                                <span class="skill-chip">MongoDB Atlas</span>
+                            
+                                <span class="skill-chip">NoSQL Concepts</span>
+                            
+                        </div>
+                    </div>
+                
+                    <div class="skills-category reveal">
+                        <h3 class="category-title">
+                            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                            Advanced Specialities
+                        </h3>
+                        <div class="chips-container">
+                            
+                                <span class="skill-chip">Prompt Engineering</span>
+                            
+                                <span class="skill-chip">AI Agent Development</span>
+                            
+                                <span class="skill-chip">Embedded IoT</span>
+                            
+                                <span class="skill-chip">CSP Algorithms</span>
+                            
+                        </div>
+                    </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+        <div class="container">
+            <h2 class="section-title reveal">Academic Projects</h2>
+            <div class="projects-grid">
+                
+                
+                    <div class="project-card reveal">
+                        <div class="project-header">
+                            <div class="project-icon-bg">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <div class="project-tech-list">
+                                
+                                    <span class="project-tech-badge">React Native</span>
+                                
+                                    <span class="project-tech-badge">MERN Stack</span>
+                                
+                                    <span class="project-tech-badge">CSP Solver</span>
+                                
+                                    <span class="project-tech-badge">OSM API</span>
+                                
+                            </div>
+                            <h3 class="project-card-title">Smart University Management App</h3>
+                            <div class="project-card-desc">
+                                
+                                    <p class="project-bullet">Implemented constraint satisfaction (CSP) based AI scheduler for conflict-free college timetable generation.</p>
+                                
+                                    <p class="project-bullet">Designed automated, optimal seating arrangements utilizing Multi-Dimensional CSP (MCSP) for university exams.</p>
+                                
+                                    <p class="project-bullet">Integrated live GPS college bus tracking metrics using Leaflet/OpenStreetMap Web APIs.</p>
+                                
+                            </div>
+                        </div>
+                        <div class="project-footer">
+                            <a href="https://github.com/shreeganeshaiengg-jpg" target="_blank" class="project-link">
+                                View on GitHub 
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+                
+                    <div class="project-card reveal">
+                        <div class="project-header">
+                            <div class="project-icon-bg">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <div class="project-tech-list">
+                                
+                                    <span class="project-tech-badge">Python</span>
+                                
+                                    <span class="project-tech-badge">OpenCV</span>
+                                
+                                    <span class="project-tech-badge">Machine Learning</span>
+                                
+                                    <span class="project-tech-badge">Deep Learning</span>
+                                
+                            </div>
+                            <h3 class="project-card-title">ML Head Count &amp; Crowd Density System</h3>
+                            <div class="project-card-desc">
+                                
+                                    <p class="project-bullet">Developed a camera-based headcount detection application leveraging computer vision algorithms for public spaces.</p>
+                                
+                                    <p class="project-bullet">Analyzes live frame density parameters to predict crowds and assist with localized safety and safety compliance.</p>
+                                
+                            </div>
+                        </div>
+                        <div class="project-footer">
+                            <a href="https://github.com/shreeganeshaiengg-jpg" target="_blank" class="project-link">
+                                View on GitHub 
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience & Education Section -->
+    <section class="section" style="background-color: var(--bg-secondary);" id="experience">
+        <div class="container">
+            <h2 class="section-title reveal">Experience & Education</h2>
+            <div class="timeline">
+                
+                    <div class="timeline-item reveal">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-date">Oct 2025 - May 2026</span>
+                            <h3 class="timeline-title">Software Trainer (Part-Time)</h3>
+                            <h4 class="timeline-subtitle">CAD Point, Pudukkottai</h4>
+                            
+                            
+                                <ul class="timeline-details">
+                                    
+                                        <li>Delivered training in Python, Java programming, and foundational Artificial Intelligence algorithms.</li>
+                                    
+                                        <li>Conducted hands-on sessions in Embedded Systems and automation design skills.</li>
+                                    
+                                        <li>Coordinated and completed college client AI development projects through the center.</li>
+                                    
+                                </ul>
+                            
+                        </div>
+                    </div>
+                
+                    <div class="timeline-item reveal">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-date">Nov 2022 - May 2026</span>
+                            <h3 class="timeline-title">Bachelor of Technology (B.Tech)</h3>
+                            <h4 class="timeline-subtitle">MIET Engineering College, Trichy</h4>
+                            
+                                <p class="timeline-subtitle" style="color: var(--primary-green); font-weight: 600;">Major: Artificial Intelligence &amp; Data Science | CGPA: 8.2</p>
+                            
+                            
+                                <ul class="timeline-details">
+                                    
+                                        <li>Specialized coursework: Neural Networks, Data Warehousing, Applied Algorithms, IoT Systems.</li>
+                                    
+                                </ul>
+                            
+                        </div>
+                    </div>
+                
+                    <div class="timeline-item reveal">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-date">Aug 2024 - Sep 2024</span>
+                            <h3 class="timeline-title">Embedded Systems and IoT Intern</h3>
+                            <h4 class="timeline-subtitle">DLK Technologies, Chennai</h4>
+                            
+                            
+                                <ul class="timeline-details">
+                                    
+                                        <li>Acquired experience with hardware interfacing using Raspberry Pi and Arduino boards.</li>
+                                    
+                                        <li>Designed and executed an automatic gas/temperature-sensitive fire detector and suppression system.</li>
+                                    
+                                </ul>
+                            
+                        </div>
+                    </div>
+                
+                    <div class="timeline-item reveal">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-date">June 2021 - May 2022</span>
+                            <h3 class="timeline-title">Higher Secondary Certificate (HSC)</h3>
+                            <h4 class="timeline-subtitle">Vairams Matric Higher Secondary School, Pudukkottai</h4>
+                            
+                                <p class="timeline-subtitle" style="color: var(--primary-green); font-weight: 600;">Score: 70%</p>
+                            
+                            
+                        </div>
+                    </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    
+    <section class="section" id="certifications">
+        <div class="container">
+            <h2 class="section-title reveal">Certification Courses</h2>
+            <div class="projects-grid">
+                
+                    <div class="project-card reveal">
+                        <div class="project-header" style="height: 140px; background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(52, 211, 153, 0.05)); border-bottom: 1px solid var(--border-color);">
+                            <div class="project-icon-bg" style="background: var(--bg-primary); width: 60px; height: 60px; box-shadow: var(--shadow-sm); color: var(--primary-green);">
+                                🎓
+                            </div>
+                        </div>
+                        <div class="project-body" style="padding: 24px; gap: 12px;">
+                            <span style="font-size: 0.85rem; font-weight: 700; color: var(--primary-green); letter-spacing: 1px; text-transform: uppercase;">
+                                STELLAR TECHNOLOGIES
+                            </span>
+                            <h3 class="project-card-title" style="font-size: 1.2rem; line-height: 1.4; font-weight: 700; margin: 0;">
+                                Full stack MERN with JAVA and Spring Boot
+                            </h3>
+                        </div>
+                        <div class="project-footer" style="padding: 0 24px 24px 24px; display: flex; gap: 12px; margin-top: auto;">
+                            
+                                <a href="https://stellarpdkt.org/" target="_blank" class="btn btn-secondary" style="padding: 10px 16px; font-size: 0.85rem; flex: 1; justify-content: center; border-radius: var(--border-radius-sm);">
+                                    Website
+                                </a>
+                            
+                            
+                                <button class="btn btn-primary btn-view-cert" data-cert="stellar-certificate.jpg" style="padding: 10px 16px; font-size: 0.85rem; flex: 1; justify-content: center; border-radius: var(--border-radius-sm);">
+                                    Certificate
+                                </button>
+                            
+                        </div>
+                    </div>
+                
+            </div>
+        </div>
+    </section>
+    
+
+    <!-- Publications Section -->
+    <section class="section" id="publications">
+        <div class="container">
+            <h2 class="section-title reveal">Research Journals</h2>
+            <div class="publications-grid">
+                
+                    <div class="pub-card reveal">
+                        <div class="pub-icon-wrapper">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                        </div>
+                        <div class="pub-content">
+                            <span class="pub-meta">IJRPR | Vol. 5, Issue 12</span>
+                            <h3 class="pub-title">AI-powered Vending Machine Doctor</h3>
+                            <a href="https://doi.org/10.55248/gengpi.5.1224.3423" target="_blank" class="pub-doi-link">
+                                DOI: 10.55248/gengpi.5.1224.3423
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                        </div>
+                    </div>
+                
+                    <div class="pub-card reveal">
+                        <div class="pub-icon-wrapper">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                        </div>
+                        <div class="pub-content">
+                            <span class="pub-meta">IJRASET | Vol. 14, Issue 4</span>
+                            <h3 class="pub-title">AI-Based Smart Management System for Universities</h3>
+                            <a href="https://doi.org/10.22214/ijraset.2026.79351" target="_blank" class="pub-doi-link">
+                                DOI: 10.22214/ijraset.2026.79351
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                        </div>
+                    </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" style="background-color: var(--bg-secondary);" id="contact">
+        <div class="container">
+            <h2 class="section-title reveal">Get In Touch</h2>
+            
+            <div class="contact-grid">
+                
+                <!-- Contact Info Panel -->
+                <div class="contact-info-panel reveal-left">
+                    <h3 class="contact-info-title">Let's discuss a project</h3>
+                    <p class="contact-info-desc">
+                        I am always open to exploring exciting internships, full-time opportunities, or collaborative research publications in the artificial intelligence domain. Reach out directly!
+                    </p>
+                    
+                    <!-- Copy Email Card -->
+                    <div class="contact-method-card">
+                        <div class="cmc-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        </div>
+                        <div class="cmc-info">
+                            <span class="cmc-label">Email Address</span>
+                            <span class="cmc-value">shreeganeshaiengg@gmail.com</span>
+                        </div>
+                        <button class="cmc-copy-btn" id="copy-email-btn" data-email="shreeganeshaiengg@gmail.com" title="Copy to clipboard">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        </button>
+                    </div>
+
+                    <!-- Call Card -->
+                    <div class="contact-method-card">
+                        <div class="cmc-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        </div>
+                        <div class="cmc-info">
+                            <span class="cmc-label">Phone Call</span>
+                            <span class="cmc-value">+91 8610927831</span>
+                        </div>
+                    </div>
+
+                    <!-- Location Card -->
+                    <div class="contact-method-card">
+                        <div class="cmc-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        </div>
+                        <div class="cmc-info">
+                            <span class="cmc-label">Location</span>
+                            <span class="cmc-value">Pudukkottai, Tamil Nadu, India</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Form Panel -->
+                <div class="contact-form-panel reveal-right">
+                    <form id="contact-form" action="https://formspree.io/f/xwpggagr" method="POST">
+                        <div class="form-group">
+                            <label for="name" class="form-label">Full Name *</label>
+                            <input type="text" id="name" name="name" class="form-control" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address *</label>
+                            <input type="email" id="email" name="email" class="form-control" placeholder="yourname@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" class="form-label">Your Message *</label>
+                            <textarea id="message" name="message" class="form-control" placeholder="Hi Shree, let's talk about..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Send Message</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <a href="#hero" class="footer-logo">
+                SG<span>.</span>
+            </a>
+            <p class="footer-copy">&copy; 2026 Shree Ganesh. Built with 💚 & HTML/CSS/JS</p>
+            <div class="footer-links">
+                <a href="/admin" class="footer-link">Admin Panel</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notifications container -->
+    <div class="toast-container">
+        <div class="toast" id="toast">
+            <svg viewBox="0 0 20 20"><path d="M10 2a8 8 0 100 16 8 8 0 000-16zm3.707 6.707l-4 4a1 1 0 01-1.414 0l-2-2a1 1 0 111.414-1.414L9 10.586l3.293-3.293a1 1 0 011.414 1.414z"/></svg>
+            <span id="toast-message">Copied!</span>
+        </div>
+    </div>
+
+    <!-- Certificate Viewer Modal -->
+    <div class="cert-modal" id="cert-modal">
+        <div class="cert-modal-content">
+            <button class="cert-modal-close" id="close-cert-modal" aria-label="Close modal">&times;</button>
+            <img id="cert-modal-img" src="" alt="Certificate Image">
+        </div>
+    </div>
+
+    <!-- JavaScript logic -->
+    <script src="script.js"></script>
+</body>
+</html>

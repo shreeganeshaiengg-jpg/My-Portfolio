@@ -1,0 +1,220 @@
+{
+  "meta": {
+    "title": "Shree Ganesh | Portfolio",
+    "description": "Portfolio of Shree Ganesh, an AI Engineer specializing in Machine Learning, Deep Learning, and AI Agent development. Explore projects, experiences, and publications."
+  },
+  "hero": {
+    "subtitle": "Welcome to my space",
+    "titlePrefix": "Hi, I'm ",
+    "name": "Shree Ganesh",
+    "typewriter": [
+      "an AI Engineer",
+      "a JAVA Developer",
+      "a MERN stack Developer",
+      "a Python Developer",
+      "Mobile App Developer"
+    ],
+    "description": "Java Developer with a strong foundation in Spring Boot, and backend application development. Skilled in developing, optimizing scalable applications and RESTful APIs. Experienced in working with DB, OOPs, to build efficient and reliable solutions. Eager to learn new technologies and To contribute innovative software development projects.\n",
+    "buttons": [
+      {
+        "text": "View Projects",
+        "link": "#projects",
+        "primary": true
+      },
+      {
+        "text": "Get In Touch",
+        "link": "#contact",
+        "primary": false
+      }
+    ],
+    "badges": [
+      {
+        "icon": "⚙️",
+        "title": "AI Projects",
+        "value": "MERN & Python"
+      },
+      {
+        "icon": "🎓",
+        "title": "MIET ENGG COLLEGE",
+        "value": "B.Tech AI & DS"
+      },
+      {
+        "icon": "🚀",
+        "title": "AI Agents",
+        "value": "LangChain & Autogen"
+      }
+    ]
+  },
+  "about": {
+    "title": "About Me",
+    "description": "I'm a passionate AI Engineer with deep expertise in designing, developing, and optimizing machine learning models and intelligent solutions. I thrive on building tools that automate manual actions, improve system performance, and extract actionable insights from data. Highly eager to learn and integrate emerging tools like Prompt Engineering and AI Agent systems.",
+    "stats": [
+      {
+        "number": "8.2",
+        "title": "CGPA",
+        "description": "MIET Engineering College"
+      },
+      {
+        "number": "2",
+        "title": "Publications",
+        "description": "Published Research Journals"
+      },
+      {
+        "number": "4+",
+        "title": "Core Languages",
+        "description": "Python, Java, React.js, Node.js"
+      }
+    ]
+  },
+  "skills": [
+    {
+      "category": "Languages",
+      "icon": "code",
+      "chips": [
+        "Python",
+        "Java",
+        "Node.js",
+        "React.js",
+        "HTML",
+        "CSS",
+        "Java Script"
+      ]
+    },
+    {
+      "category": "Tools & Platforms",
+      "icon": "tools",
+      "chips": [
+        "VS Code",
+        "GitHub",
+        "Claude",
+        "Copilot",
+        "Arduino IDE",
+        "Anti gravity",
+        "Colab",
+        "Gemini"
+      ]
+    },
+    {
+      "category": "Databases",
+      "icon": "database",
+      "chips": [
+        "MongoDB Atlas",
+        "NoSQL Concepts"
+      ]
+    },
+    {
+      "category": "Advanced Specialities",
+      "icon": "advanced",
+      "chips": [
+        "Prompt Engineering",
+        "AI Agent Development",
+        "Embedded IoT",
+        "CSP Algorithms"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "icon": "mobile",
+      "tech": [
+        "React Native",
+        "MERN Stack",
+        "CSP Solver",
+        "OSM API"
+      ],
+      "title": "Smart University Management App",
+      "bullets": [
+        "Implemented constraint satisfaction (CSP) based AI scheduler for conflict-free college timetable generation.",
+        "Designed automated, optimal seating arrangements utilizing Multi-Dimensional CSP (MCSP) for university exams.",
+        "Integrated live GPS college bus tracking metrics using Leaflet/OpenStreetMap Web APIs."
+      ],
+      "link": "https://github.com/shreeganeshaiengg-jpg"
+    },
+    {
+      "icon": "vision",
+      "tech": [
+        "Python",
+        "OpenCV",
+        "Machine Learning",
+        "Deep Learning"
+      ],
+      "title": "ML Head Count & Crowd Density System",
+      "bullets": [
+        "Developed a camera-based headcount detection application leveraging computer vision algorithms for public spaces.",
+        "Analyzes live frame density parameters to predict crowds and assist with localized safety and safety compliance."
+      ],
+      "link": "https://github.com/shreeganeshaiengg-jpg"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "Oct 2025 - May 2026",
+      "title": "Software Trainer (Part-Time)",
+      "subtitle": "CAD Point, Pudukkottai",
+      "highlight": "",
+      "bullets": [
+        "Delivered training in Python, Java programming, and foundational Artificial Intelligence algorithms.",
+        "Conducted hands-on sessions in Embedded Systems and automation design skills.",
+        "Coordinated and completed college client AI development projects through the center."
+      ]
+    },
+    {
+      "date": "Nov 2022 - May 2026",
+      "title": "Bachelor of Technology (B.Tech)",
+      "subtitle": "MIET Engineering College, Trichy",
+      "highlight": "Major: Artificial Intelligence & Data Science | CGPA: 8.2",
+      "bullets": [
+        "Specialized coursework: Neural Networks, Data Warehousing, Applied Algorithms, IoT Systems."
+      ]
+    },
+    {
+      "date": "Aug 2024 - Sep 2024",
+      "title": "Embedded Systems and IoT Intern",
+      "subtitle": "DLK Technologies, Chennai",
+      "highlight": "",
+      "bullets": [
+        "Acquired experience with hardware interfacing using Raspberry Pi and Arduino boards.",
+        "Designed and executed an automatic gas/temperature-sensitive fire detector and suppression system."
+      ]
+    },
+    {
+      "date": "June 2021 - May 2022",
+      "title": "Higher Secondary Certificate (HSC)",
+      "subtitle": "Vairams Matric Higher Secondary School, Pudukkottai",
+      "highlight": "Score: 70%",
+      "bullets": []
+    }
+  ],
+  "publications": [
+    {
+      "meta": "IJRPR | Vol. 5, Issue 12",
+      "title": "AI-powered Vending Machine Doctor",
+      "link": "https://doi.org/10.55248/gengpi.5.1224.3423"
+    },
+    {
+      "meta": "IJRASET | Vol. 14, Issue 4",
+      "title": "AI-Based Smart Management System for Universities",
+      "link": "https://doi.org/10.22214/ijraset.2026.79351"
+    }
+  ],
+  "contact": {
+    "description": "I am always open to exploring exciting internships, full-time opportunities, or collaborative research publications in the artificial intelligence domain. Reach out directly!",
+    "email": "shreeganeshaiengg@gmail.com",
+    "phone": "+91 8610927831",
+    "location": "Pudukkottai, Tamil Nadu, India",
+    "formspreeUrl": "https://formspree.io/f/xwpggagr"
+  },
+  "certifications": [
+    {
+      "title": "Full stack MERN with JAVA and Spring Boot",
+      "authority": "STELLAR TECHNOLOGIES",
+      "websiteUrl": "https://stellarpdkt.org/",
+      "image": "stellar-certificate.jpg"
+    }
+  ],
+  "footer": {
+    "githubUrl": "https://github.com/shreeganeshaiengg-jpg",
+    "linkedinUrl": "https://www.linkedin.com/in/shree-ganesh-5b73182a2?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app",
+    "copyright": "&copy; 2026 Shree Ganesh. Built with 💚 & HTML/CSS/JS"
+  }
+}

@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Dashboard</title>
+    <link rel="stylesheet" href="/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Admin Nav -->
+    <nav class="admin-navbar">
+        <div class="nav-flex">
+            <a href="/admin" class="nav-brand">SG<span>.</span> Dashboard</a>
+            <div class="nav-actions">
+                <a href="/" target="_blank" class="btn-secondary">View Website</a>
+                <a href="/admin/logout" class="btn-logout">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Workspace -->
+    <div class="dashboard-main">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="dashboard-sidebar">
+            <ul class="sidebar-menu">
+                <li class="sidebar-item"><a href="#" class="sidebar-link active" data-tab="general">General & Meta</a></li>
+                <li class="sidebar-item"><a href="#" class="sidebar-link" data-tab="hero">Hero Section</a></li>
+                <li class="sidebar-item"><a href="#" class="sidebar-link" data-tab="about">About Section</a></li>
+                <li class="sidebar-item"><a href="#" class="sidebar-link" data-tab="skills">Technical Skills</a></li>
+                <li class="sidebar-item"><a href="#" class="sidebar-link" data-tab="projects">Academic Projects</a></li>
+                <li class="sidebar-item"><a href="#" class="sidebar-link" data-tab="timeline">Experience & Education</a></li>
+                <li class="sidebar-item"><a href="#" class="sidebar-link" data-tab="publications">Research Journals</a></li>
+                <li class="sidebar-item"><a href="#" class="sidebar-link" data-tab="contact">Contact Details</a></li>
+                <li class="sidebar-item"><a href="#" class="sidebar-link" data-tab="certifications">Certification Courses</a></li>
+            </ul>
+        </aside>
+
+        <!-- Editor Workspaces -->
+        <main class="dashboard-content" id="editor-forms">
+            
+            <!-- SECTION 1: General & Meta -->
+            <section class="content-section active" id="tab-general">
+                <div class="section-header">
+                    <h2 class="section-title">General & Meta Details</h2>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="meta-title">Website Browser Title</label>
+                    <input type="text" id="meta-title" class="form-input" placeholder="e.g. Shree Ganesh | AI Engineer Portfolio">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="meta-desc">SEO Description (Meta Tag)</label>
+                    <textarea id="meta-desc" class="form-textarea" placeholder="Describe the page context for web crawlers..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="footer-copyright">Copyright Text (Footer)</label>
+                    <input type="text" id="footer-copyright" class="form-input" placeholder="e.g. &copy; 2026 Shree Ganesh. Built with 💚">
+                </div>
+            </section>
+
+            <!-- SECTION 2: Hero -->
+            <section class="content-section" id="tab-hero">
+                <div class="section-header">
+                    <h2 class="section-title">Hero Section Settings</h2>
+                </div>
+                
+                <!-- Profile Image Upload Sub-panel -->
+                <div class="form-group" style="margin-bottom: 30px;">
+                    <label class="form-label">Profile Image (profile.jpg)</label>
+                    <div class="profile-upload-area">
+                        <img id="profile-img-preview" src="/profile.jpg" alt="Profile Preview" class="profile-preview">
+                        <div>
+                            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 12px;">Replace your profile photo. Ideal dimensions: 400x400px (JPG/PNG/WebP).</p>
+                            <div class="upload-btn-wrapper">
+                                <button class="btn-upload">Choose Image</button>
+                                <input type="file" id="profile-img-input" accept="image/*">
+                            </div>
+                            <span id="upload-status" style="font-size: 0.85rem; margin-left: 10px; color: var(--primary-green);"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="hero-subtitle">Greeting Subtitle</label>
+                        <input type="text" id="hero-subtitle" class="form-input" placeholder="e.g. Welcome to my space">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="hero-title-prefix">Greeting Title Prefix</label>
+                        <input type="text" id="hero-title-prefix" class="form-input" placeholder="e.g. Hi, I'm ">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="hero-name">Full Name (Highlighted in Green)</label>
+                    <input type="text" id="hero-name" class="form-input" placeholder="e.g. Shree Ganesh">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="hero-desc">Hero Paragraph Text</label>
+                    <textarea id="hero-desc" class="form-textarea" placeholder="Introduce yourself briefly..."></textarea>
+                </div>
+                
+                <!-- Typewriter keywords -->
+                <div class="form-group">
+                    <label class="form-label">Typewriter Rollover Phrases</label>
+                    <div class="array-input-group">
+                        <div class="array-chips" id="typewriter-chips-container">
+                            <!-- Injected chips -->
+                        </div>
+                        <div class="array-input-row">
+                            <input type="text" id="typewriter-new-val" class="form-input" placeholder="Add custom role name (e.g. a Python Engineer)">
+                            <button type="button" class="btn-secondary" onclick="addTypewriterWord()">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info Badges -->
+                <div class="section-header" style="margin-top: 35px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">
+                    <h3 style="font-size: 1.1rem; margin: 0;">Hero Info Badges</h3>
+                    <button type="button" class="btn-success" onclick="addBadge()">+ Add Badge</button>
+                </div>
+                <div class="form-grid-2" id="badges-list-container" style="margin-top: 15px;">
+                    <!-- Dynamically rendered badge fields -->
+                </div>
+            </section>
+
+            <!-- SECTION 3: About -->
+            <section class="content-section" id="tab-about">
+                <div class="section-header">
+                    <h2 class="section-title">About Me Settings</h2>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="about-title">Section Title</label>
+                    <input type="text" id="about-title" class="form-input" placeholder="About Me">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="about-desc">About Description (Introductory Paragraph)</label>
+                    <textarea id="about-desc" class="form-textarea" placeholder="Detail your background, training details, and career aspirations..."></textarea>
+                </div>
+                
+                <!-- Stats Section -->
+                <h3 style="margin: 25px 0 15px 0; font-size: 1.1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">Key Metric Stats Cards</h3>
+                <div class="list-container" id="stats-cards-container">
+                    <!-- Rendered stat inputs dynamically -->
+                </div>
+            </section>
+
+            <!-- SECTION 4: Technical Skills -->
+            <section class="content-section" id="tab-skills">
+                <div class="section-header">
+                    <h2 class="section-title">Technical Skills Layout</h2>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 25px;">You have 4 skill categories on your website layout. Edit the names and skills under each category.</p>
+                <div id="skills-editor-container" class="list-container">
+                    <!-- Rendered Skills dynamically -->
+                </div>
+            </section>
+
+            <!-- SECTION 5: Academic Projects -->
+            <section class="content-section" id="tab-projects">
+                <div class="section-header">
+                    <h2 class="section-title">Academic Projects</h2>
+                    <button type="button" class="btn-success" onclick="addProject()">+ Add Project</button>
+                </div>
+                <div class="list-container" id="projects-list">
+                    <!-- Dynamic Projects List -->
+                </div>
+            </section>
+
+            <!-- SECTION 6: Experience & Education Timeline -->
+            <section class="content-section" id="tab-timeline">
+                <div class="section-header">
+                    <h2 class="section-title">Experience & Education Timeline</h2>
+                    <button type="button" class="btn-success" onclick="addTimelineItem()">+ Add Timeline Row</button>
+                </div>
+                <div class="list-container" id="timeline-list">
+                    <!-- Dynamic Timeline Items -->
+                </div>
+            </section>
+
+            <!-- SECTION 7: Research Publications -->
+            <section class="content-section" id="tab-publications">
+                <div class="section-header">
+                    <h2 class="section-title">Research Journals & Publications</h2>
+                    <button type="button" class="btn-success" onclick="addPublication()">+ Add Publication</button>
+                </div>
+                <div class="list-container" id="publications-list">
+                    <!-- Dynamic Publications Cards -->
+                </div>
+            </section>
+
+            <!-- SECTION 8: Contact Details -->
+            <section class="content-section" id="tab-contact">
+                <div class="section-header">
+                    <h2 class="section-title">Contact Information</h2>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="contact-desc">Contact Section Text Paragraph</label>
+                    <textarea id="contact-desc" class="form-textarea" placeholder="Invite users to contact you..."></textarea>
+                </div>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="contact-email">Email Address</label>
+                        <input type="email" id="contact-email" class="form-input" placeholder="e.g. yourname@gmail.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="contact-phone">Phone Number</label>
+                        <input type="text" id="contact-phone" class="form-input" placeholder="e.g. +91 8610927831">
+                    </div>
+                </div>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="contact-location">Location String</label>
+                        <input type="text" id="contact-location" class="form-input" placeholder="e.g. Pudukkottai, Tamil Nadu, India">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="contact-formspree">Formspree Action Endpoint URL</label>
+                        <input type="url" id="contact-formspree" class="form-input" placeholder="e.g. https://formspree.io/f/xwpggagr">
+                    </div>
+                </div>
+                <div class="form-group" style="margin-top: 15px;">
+                    <label class="form-label" for="footer-github">GitHub Profile Link (Footer)</label>
+                    <input type="url" id="footer-github" class="form-input" placeholder="e.g. https://github.com/shreeganeshaiengg-jpg">
+                </div>
+                <div class="form-group" style="margin-top: 15px;">
+                    <label class="form-label" for="footer-linkedin">LinkedIn Profile Link</label>
+                    <input type="url" id="footer-linkedin" class="form-input" placeholder="e.g. https://www.linkedin.com/in/username">
+                </div>
+            </section>
+
+            <!-- SECTION 9: Certifications -->
+            <section class="content-section" id="tab-certifications">
+                <div class="section-header">
+                    <h2 class="section-title">Certification Courses</h2>
+                    <button type="button" class="btn-success" onclick="addCertification()">+ Add Certification</button>
+                </div>
+                <div class="list-container" id="certifications-list">
+                    <!-- Dynamic Certifications Cards -->
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Floating bottom bar for saving changes -->
+    <div class="action-bar">
+        <span id="save-status-msg" style="color: var(--text-secondary); margin-right: 15px; font-size: 0.9rem;"></span>
+        <button type="button" class="btn-save" id="btn-save-all" onclick="saveAllData()">Save & Compile Site</button>
+    </div>
+
+    <!-- Toast Saved Feedback -->
+    <div class="save-toast" id="save-toast">
+        <span class="save-toast-icon">✓</span>
+        <span id="save-toast-msg">Portfolio updated successfully!</span>
+    </div>
+
+    <script>
+        // Global variables holding live copy of state loaded from server
+        let portfolioState = {};
+
+        // 1. Sidebar tab switching logic
+        const sidebarLinks = document.querySelectorAll('.sidebar-link');
+        const sections = document.querySelectorAll('.content-section');
+        
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                sidebarLinks.forEach(l => l.classList.remove('active'));
+                sections.forEach(s => s.classList.remove('active'));
+                
+                link.classList.add('active');
+                const targetTab = link.dataset.tab;
+                document.getElementById(`tab-${targetTab}`).classList.add('active');
+                
+                // Scroll page back to top when switching sections
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        // 2. Fetch data initially
+        async function fetchPortfolioData() {
+            try {
+                const response = await fetch('/api/data');
+                if (!response.ok) {
+                    throw new Error('Failed to load portfolio database.');
+                }
+                portfolioState = await response.ok ? await response.json() : {};
+                populateInputs();
+            } catch (err) {
+                alert('Error fetching data: ' + err.message);
+            }
+        }
+
+        // 3. Map dynamic state back into fields
+        function populateInputs() {
+            if (!portfolioState.meta) return;
+
+            // SECTION 1: Meta
+            document.getElementById('meta-title').value = portfolioState.meta.title || '';
+            document.getElementById('meta-desc').value = portfolioState.meta.description || '';
+            document.getElementById('footer-copyright').value = portfolioState.footer.copyright || '';
+
+            // SECTION 2: Hero
+            document.getElementById('hero-subtitle').value = portfolioState.hero.subtitle || '';
+            document.getElementById('hero-title-prefix').value = portfolioState.hero.titlePrefix || '';
+            document.getElementById('hero-name').value = portfolioState.hero.name || '';
+            document.getElementById('hero-desc').value = portfolioState.hero.description || '';
+            
+            // Hero Typewriter Chips
+            renderTypewriterChips();
+            
+            // Floating Badges
+            renderBadgesEditor();
+
+            // SECTION 3: About
+            document.getElementById('about-title').value = portfolioState.about.title || '';
+            document.getElementById('about-desc').value = portfolioState.about.description || '';
+            renderStatsCards();
+
+            // SECTION 4: Skills
+            renderSkillsEditor();
+
+            // SECTION 5: Projects
+            renderProjectsEditor();
+
+            // SECTION 6: Timeline
+            renderTimelineEditor();
+
+            // SECTION 7: Publications
+            renderPublicationsEditor();
+
+            // SECTION 8: Contact
+            document.getElementById('contact-desc').value = portfolioState.contact.description || '';
+            document.getElementById('contact-email').value = portfolioState.contact.email || '';
+            document.getElementById('contact-phone').value = portfolioState.contact.phone || '';
+            document.getElementById('contact-location').value = portfolioState.contact.location || '';
+            document.getElementById('contact-formspree').value = portfolioState.contact.formspreeUrl || '';
+            document.getElementById('footer-github').value = portfolioState.footer.githubUrl || '';
+            document.getElementById('footer-linkedin').value = portfolioState.footer.linkedinUrl || '';
+
+            // SECTION 9: Certifications
+            renderCertificationsEditor();
+        }
+
+        // --- SUB RENDERING ENGINE & LIST LOGIC ---
+
+        // Typewriter Chips
+        function renderTypewriterChips() {
+            const container = document.getElementById('typewriter-chips-container');
+            container.innerHTML = '';
+            portfolioState.hero.typewriter.forEach((word, idx) => {
+                const chip = document.createElement('div');
+                chip.className = 'array-chip';
+                chip.innerHTML = `
+                    <span>"${word}"</span>
+                    <span class="array-chip-remove" onclick="removeTypewriterWord(${idx})">×</span>
+                `;
+                container.appendChild(chip);
+            });
+        }
+
+        function addTypewriterWord() {
+            const input = document.getElementById('typewriter-new-val');
+            const val = input.value.trim();
+            if (val) {
+                portfolioState.hero.typewriter.push(val);
+                input.value = '';
+                renderTypewriterChips();
+            }
+        }
+
+        function removeTypewriterWord(index) {
+            portfolioState.hero.typewriter.splice(index, 1);
+            renderTypewriterChips();
+        }
+
+        // Floating Badges Editor
+        function renderBadgesEditor() {
+            const container = document.getElementById('badges-list-container');
+            container.innerHTML = '';
+            
+            if (!portfolioState.hero.badges) {
+                portfolioState.hero.badges = [];
+            }
+            
+            portfolioState.hero.badges.forEach((badge, idx) => {
+                const block = document.createElement('div');
+                block.className = 'array-input-group';
+                block.style.padding = '15px';
+                block.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <h4 style="color: var(--primary-green); font-size: 0.95rem; margin: 0;">Badge ${idx + 1}</h4>
+                        <button type="button" class="btn-danger" style="padding: 4px 8px; font-size: 0.75rem;" onclick="deleteBadge(${idx})">Delete</button>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Emoji Icon</label>
+                        <input type="text" class="form-input badge-icon-field" data-index="${idx}" value="${badge.icon || ''}" placeholder="⚙️">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Badge Label</label>
+                        <input type="text" class="form-input badge-title-field" data-index="${idx}" value="${badge.title || ''}" placeholder="AI Projects">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Value Text</label>
+                        <input type="text" class="form-input badge-val-field" data-index="${idx}" value="${badge.value || ''}" placeholder="MERN & Python">
+                    </div>
+                `;
+                container.appendChild(block);
+            });
+        }
+
+        function addBadge() {
+            saveBadgesState();
+            portfolioState.hero.badges.push({ icon: '', title: '', value: '' });
+            renderBadgesEditor();
+        }
+
+        function deleteBadge(idx) {
+            saveBadgesState();
+            portfolioState.hero.badges.splice(idx, 1);
+            renderBadgesEditor();
+        }
+
+        function saveBadgesState() {
+            const icons = document.querySelectorAll('.badge-icon-field');
+            icons.forEach(field => {
+                const idx = parseInt(field.dataset.index);
+                if (!portfolioState.hero.badges[idx]) portfolioState.hero.badges[idx] = {};
+                portfolioState.hero.badges[idx].icon = field.value;
+            });
+            const titles = document.querySelectorAll('.badge-title-field');
+            titles.forEach(field => {
+                const idx = parseInt(field.dataset.index);
+                if (!portfolioState.hero.badges[idx]) portfolioState.hero.badges[idx] = {};
+                portfolioState.hero.badges[idx].title = field.value;
+            });
+            const vals = document.querySelectorAll('.badge-val-field');
+            vals.forEach(field => {
+                const idx = parseInt(field.dataset.index);
+                if (!portfolioState.hero.badges[idx]) portfolioState.hero.badges[idx] = {};
+                portfolioState.hero.badges[idx].value = field.value;
+            });
+        }
+
+        // Stats Cards List
+        function renderStatsCards() {
+            const container = document.getElementById('stats-cards-container');
+            container.innerHTML = '';
+            
+            portfolioState.about.stats.forEach((stat, idx) => {
+                const statBlock = document.createElement('div');
+                statBlock.className = 'list-item';
+                statBlock.innerHTML = `
+                    <div class="list-item-header">Stat Card ${idx + 1}</div>
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label">Metric Value (e.g. 8.2 or 4+)</label>
+                            <input type="text" class="form-input stat-number-field" data-index="${idx}" value="${stat.number}">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Stat Title (e.g. CGPA)</label>
+                            <input type="text" class="form-input stat-title-field" data-index="${idx}" value="${stat.title}">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Secondary Context / Description</label>
+                        <input type="text" class="form-input stat-desc-field" data-index="${idx}" value="${stat.description}">
+                    </div>
+                `;
+                container.appendChild(statBlock);
+            });
+        }
+
+        // Skills Editor Grid
+        function renderSkillsEditor() {
+            const container = document.getElementById('skills-editor-container');
+            container.innerHTML = '';
+
+            portfolioState.skills.forEach((skill, skillIdx) => {
+                const categoryBlock = document.createElement('div');
+                categoryBlock.className = 'list-item';
+                
+                // SVG mapping select box
+                const iconSelect = `
+                    <select class="form-input skill-icon-select" data-index="${skillIdx}" style="max-width: 200px;">
+                        <option value="code" ${skill.icon === 'code' ? 'selected' : ''}>💻 Code Icon</option>
+                        <option value="tools" ${skill.icon === 'tools' ? 'selected' : ''}>🛠️ Tools Icon</option>
+                        <option value="database" ${skill.icon === 'database' ? 'selected' : ''}>🗄️ Database Icon</option>
+                        <option value="advanced" ${skill.icon === 'advanced' ? 'selected' : ''}>🚀 Advanced Icon</option>
+                    </select>
+                `;
+
+                categoryBlock.innerHTML = `
+                    <div class="list-item-header" style="justify-content: space-between; display: flex; width: 100%;">
+                        <span>Category #${skillIdx + 1}</span>
+                        ${iconSelect}
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Category Title</label>
+                        <input type="text" class="form-input skill-category-title" data-index="${skillIdx}" value="${skill.category}">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Skill Chips / Items</label>
+                        <div class="array-input-group">
+                            <div class="array-chips" id="chips-container-${skillIdx}">
+                                <!-- chips list injected below -->
+                            </div>
+                            <div class="array-input-row">
+                                <input type="text" id="new-chip-${skillIdx}" class="form-input" placeholder="e.g. PyTorch">
+                                <button type="button" class="btn-secondary" onclick="addSkillChip(${skillIdx})">+ Add</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(categoryBlock);
+                renderSkillChips(skillIdx);
+            });
+        }
+
+        function renderSkillChips(skillIdx) {
+            const container = document.getElementById(`chips-container-${skillIdx}`);
+            container.innerHTML = '';
+            
+            portfolioState.skills[skillIdx].chips.forEach((chip, chipIdx) => {
+                const chipEl = document.createElement('div');
+                chipEl.className = 'array-chip';
+                chipEl.innerHTML = `
+                    <span>${chip}</span>
+                    <span class="array-chip-remove" onclick="removeSkillChip(${skillIdx}, ${chipIdx})">×</span>
+                `;
+                container.appendChild(chipEl);
+            });
+        }
+
+        function addSkillChip(skillIdx) {
+            const input = document.getElementById(`new-chip-${skillIdx}`);
+            const val = input.value.trim();
+            if (val) {
+                portfolioState.skills[skillIdx].chips.push(val);
+                input.value = '';
+                renderSkillChips(skillIdx);
+            }
+        }
+
+        function removeSkillChip(skillIdx, chipIdx) {
+            portfolioState.skills[skillIdx].chips.splice(chipIdx, 1);
+            renderSkillChips(skillIdx);
+        }
+
+        // Projects list Editor
+        function renderProjectsEditor() {
+            const container = document.getElementById('projects-list');
+            container.innerHTML = '';
+
+            portfolioState.projects.forEach((proj, idx) => {
+                const block = document.createElement('div');
+                block.className = 'list-item';
+                block.innerHTML = `
+                    <div class="list-item-header">
+                        <span>Project #${idx + 1}: ${proj.title || 'Untitled'}</span>
+                        <button type="button" class="btn-danger" onclick="deleteProject(${idx})">Delete Project</button>
+                    </div>
+                    
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label">Project Title</label>
+                            <input type="text" class="form-input proj-title-field" data-index="${idx}" value="${proj.title}">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Icon Theme</label>
+                            <select class="form-input proj-icon-field" data-index="${idx}">
+                                <option value="code" ${proj.icon === 'code' ? 'selected' : ''}>💻 Generic Code Code</option>
+                                <option value="mobile" ${proj.icon === 'mobile' ? 'selected' : ''}>📱 Mobile Device</option>
+                                <option value="vision" ${proj.icon === 'vision' ? 'selected' : ''}>👁️ Vision / Eye</option>
+                                <option value="database" ${proj.icon === 'database' ? 'selected' : ''}>🗄️ Database System</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label">GitHub Repository Link</label>
+                            <input type="url" class="form-input proj-link-field" data-index="${idx}" value="${proj.link}">
+                        </div>
+                        <div class="form-group">
+                            <!-- Empty spacer for layout grid -->
+                        </div>
+                    </div>
+
+                    <!-- Tech list Tags/Badges -->
+                    <div class="form-group">
+                        <label class="form-label">Tech Framework Tags</label>
+                        <div class="array-input-group">
+                            <div class="array-chips" id="proj-tech-container-${idx}"></div>
+                            <div class="array-input-row">
+                                <input type="text" id="new-proj-tech-${idx}" class="form-input" placeholder="e.g. PyTorch">
+                                <button type="button" class="btn-secondary" onclick="addProjectTech(${idx})">+ Add</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bullet lists description -->
+                    <div class="form-group">
+                        <label class="form-label">Achievement Bullet Points (Detailed list)</label>
+                        <div class="array-input-group">
+                            <div class="bullet-list-container" id="proj-bullets-container-${idx}"></div>
+                            <button type="button" class="btn-secondary" style="margin-top: 10px;" onclick="addProjectBullet(${idx})">+ Add Bullet Point</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(block);
+                renderProjectTech(idx);
+                renderProjectBullets(idx);
+            });
+        }
+
+        // Project Tech tags helpers
+        function renderProjectTech(projIdx) {
+            const container = document.getElementById(`proj-tech-container-${projIdx}`);
+            container.innerHTML = '';
+            portfolioState.projects[projIdx].tech.forEach((tag, tagIdx) => {
+                const chip = document.createElement('div');
+                chip.className = 'array-chip';
+                chip.innerHTML = `
+                    <span>${tag}</span>
+                    <span class="array-chip-remove" onclick="removeProjectTech(${projIdx}, ${tagIdx})">×</span>
+                `;
+                container.appendChild(chip);
+            });
+        }
+
+        function addProjectTech(projIdx) {
+            const input = document.getElementById(`new-proj-tech-${projIdx}`);
+            const val = input.value.trim();
+            if (val) {
+                portfolioState.projects[projIdx].tech.push(val);
+                input.value = '';
+                renderProjectTech(projIdx);
+            }
+        }
+
+        function removeProjectTech(projIdx, tagIdx) {
+            portfolioState.projects[projIdx].tech.splice(tagIdx, 1);
+            renderProjectTech(projIdx);
+        }
+
+        // Project bullets list helpers
+        function renderProjectBullets(projIdx) {
+            const container = document.getElementById(`proj-bullets-container-${projIdx}`);
+            container.innerHTML = '';
+            
+            portfolioState.projects[projIdx].bullets.forEach((bullet, bulletIdx) => {
+                const div = document.createElement('div');
+                div.className = 'bullet-item';
+                div.innerHTML = `
+                    <input type="text" class="form-input proj-bullet-input" data-proj="${projIdx}" data-bullet="${bulletIdx}" value="${bullet}">
+                    <button type="button" class="btn-danger" style="padding: 10px 14px;" onclick="removeProjectBullet(${projIdx}, ${bulletIdx})">×</button>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function addProjectBullet(projIdx) {
+            // Save state of current visible inputs first to prevent loss of edits
+            saveBulletsState(projIdx);
+            portfolioState.projects[projIdx].bullets.push('');
+            renderProjectBullets(projIdx);
+        }
+
+        function removeProjectBullet(projIdx, bulletIdx) {
+            saveBulletsState(projIdx);
+            portfolioState.projects[projIdx].bullets.splice(bulletIdx, 1);
+            renderProjectBullets(projIdx);
+        }
+
+        function saveBulletsState(projIdx) {
+            const inputs = document.querySelectorAll(`.proj-bullet-input[data-proj="${projIdx}"]`);
+            inputs.forEach(input => {
+                const bIdx = parseInt(input.dataset.bullet);
+                portfolioState.projects[projIdx].bullets[bIdx] = input.value;
+            });
+        }
+
+        function addProject() {
+            portfolioState.projects.push({
+                icon: "code",
+                tech: [],
+                title: "",
+                bullets: [""],
+                link: ""
+            });
+            renderProjectsEditor();
+        }
+
+        function deleteProject(idx) {
+            if(confirm('Are you sure you want to delete this project?')) {
+                portfolioState.projects.splice(idx, 1);
+                renderProjectsEditor();
+            }
+        }
+
+        // Timeline (Experience/Education) Editors
+        function renderTimelineEditor() {
+            const container = document.getElementById('timeline-list');
+            container.innerHTML = '';
+
+            portfolioState.timeline.forEach((item, idx) => {
+                const block = document.createElement('div');
+                block.className = 'list-item';
+                block.innerHTML = `
+                    <div class="list-item-header">
+                        <span>Timeline Item #${idx + 1}: ${item.title || 'Untitled'}</span>
+                        <button type="button" class="btn-danger" onclick="deleteTimelineItem(${idx})">Delete Row</button>
+                    </div>
+                    
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label">Date String Range (e.g. Oct 2025 - May 2026)</label>
+                            <input type="text" class="form-input tm-date-field" data-index="${idx}" value="${item.date}">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Title / Degree / Role Name</label>
+                            <input type="text" class="form-input tm-title-field" data-index="${idx}" value="${item.title}">
+                        </div>
+                    </div>
+                    
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label">Subtitle / Org Name / Location</label>
+                            <input type="text" class="form-input tm-sub-field" data-index="${idx}" value="${item.subtitle}">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Highlighter Info Text (Green Banner)</label>
+                            <input type="text" class="form-input tm-high-field" data-index="${idx}" value="${item.highlight || ''}" placeholder="e.g. CGPA 8.2 or Score: 70%">
+                        </div>
+                    </div>
+
+                    <!-- Bullet lists timeline info details -->
+                    <div class="form-group">
+                        <label class="form-label">Task details / Sub-items lists (Bullet description details)</label>
+                        <div class="array-input-group">
+                            <div class="bullet-list-container" id="tm-bullets-container-${idx}"></div>
+                            <button type="button" class="btn-secondary" style="margin-top: 10px;" onclick="addTimelineBullet(${idx})">+ Add Bullet Detail</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(block);
+                renderTimelineBullets(idx);
+            });
+        }
+
+        function renderTimelineBullets(tmIdx) {
+            const container = document.getElementById(`tm-bullets-container-${tmIdx}`);
+            container.innerHTML = '';
+            
+            portfolioState.timeline[tmIdx].bullets.forEach((bullet, bulletIdx) => {
+                const div = document.createElement('div');
+                div.className = 'bullet-item';
+                div.innerHTML = `
+                    <input type="text" class="form-input tm-bullet-input" data-tm="${tmIdx}" data-bullet="${bulletIdx}" value="${bullet}">
+                    <button type="button" class="btn-danger" style="padding: 10px 14px;" onclick="removeTimelineBullet(${tmIdx}, ${bulletIdx})">×</button>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function addTimelineBullet(tmIdx) {
+            saveTimelineBulletsState(tmIdx);
+            portfolioState.timeline[tmIdx].bullets.push('');
+            renderTimelineBullets(tmIdx);
+        }
+
+        function removeTimelineBullet(tmIdx, bulletIdx) {
+            saveTimelineBulletsState(tmIdx);
+            portfolioState.timeline[tmIdx].bullets.splice(bulletIdx, 1);
+            renderTimelineBullets(tmIdx);
+        }
+
+        function saveTimelineBulletsState(tmIdx) {
+            const inputs = document.querySelectorAll(`.tm-bullet-input[data-tm="${tmIdx}"]`);
+            inputs.forEach(input => {
+                const bIdx = parseInt(input.dataset.bullet);
+                portfolioState.timeline[tmIdx].bullets[bIdx] = input.value;
+            });
+        }
+
+        function addTimelineItem() {
+            portfolioState.timeline.push({
+                date: "",
+                title: "",
+                subtitle: "",
+                highlight: "",
+                bullets: [""]
+            });
+            renderTimelineEditor();
+        }
+
+        function deleteTimelineItem(idx) {
+            if(confirm('Are you sure you want to delete this timeline row?')) {
+                portfolioState.timeline.splice(idx, 1);
+                renderTimelineEditor();
+            }
+        }
+
+        // Publications list editors
+        function renderPublicationsEditor() {
+            const container = document.getElementById('publications-list');
+            container.innerHTML = '';
+
+            portfolioState.publications.forEach((pub, idx) => {
+                const block = document.createElement('div');
+                block.className = 'list-item';
+                block.innerHTML = `
+                    <div class="list-item-header">
+                        <span>Journal #${idx + 1}: ${pub.title || 'Untitled'}</span>
+                        <button type="button" class="btn-danger" onclick="deletePublication(${idx})">Delete Publication</button>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Publication Meta Info (Volume, Journal, Date)</label>
+                        <input type="text" class="form-input pub-meta-field" data-index="${idx}" value="${pub.meta}">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Research Paper Title</label>
+                        <input type="text" class="form-input pub-title-field" data-index="${idx}" value="${pub.title}">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Publication Link / DOI Link</label>
+                        <input type="url" class="form-input pub-link-field" data-index="${idx}" value="${pub.link}">
+                    </div>
+                `;
+                container.appendChild(block);
+            });
+        }
+
+        function addPublication() {
+            portfolioState.publications.push({
+                meta: "",
+                title: "",
+                link: ""
+            });
+            renderPublicationsEditor();
+        }
+
+        function deletePublication(idx) {
+            if(confirm('Are you sure you want to delete this publication?')) {
+                portfolioState.publications.splice(idx, 1);
+                renderPublicationsEditor();
+            }
+        }
+
+        // Certifications List Editor
+        function renderCertificationsEditor() {
+            const container = document.getElementById('certifications-list');
+            container.innerHTML = '';
+            
+            if (!portfolioState.certifications) {
+                portfolioState.certifications = [];
+            }
+
+            portfolioState.certifications.forEach((cert, idx) => {
+                const block = document.createElement('div');
+                block.className = 'list-item';
+                block.innerHTML = `
+                    <div class="list-item-header">
+                        <span>Certification #${idx + 1}: ${cert.title || 'Untitled'}</span>
+                        <button type="button" class="btn-danger" onclick="deleteCertification(${idx})">Delete</button>
+                    </div>
+                    
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label">Course / Certification Title</label>
+                            <input type="text" class="form-input cert-title-field" data-index="${idx}" value="${cert.title || ''}">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Issuing Authority / Company</label>
+                            <input type="text" class="form-input cert-authority-field" data-index="${idx}" value="${cert.authority || ''}">
+                        </div>
+                    </div>
+                    
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label">Authority Website Link</label>
+                            <input type="url" class="form-input cert-url-field" data-index="${idx}" value="${cert.websiteUrl || ''}">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Certificate Image File Name (e.g. stellar-certificate.jpg)</label>
+                            <input type="text" class="form-input cert-image-field" data-index="${idx}" value="${cert.image || ''}">
+                        </div>
+                    </div>
+                `;
+                container.appendChild(block);
+            });
+        }
+
+        function saveCertificationsState() {
+            if (!portfolioState.certifications) {
+                portfolioState.certifications = [];
+            }
+            const certTitles = document.querySelectorAll('.cert-title-field');
+            certTitles.forEach(field => {
+                const idx = parseInt(field.dataset.index);
+                if (!portfolioState.certifications[idx]) portfolioState.certifications[idx] = {};
+                portfolioState.certifications[idx].title = field.value;
+            });
+            const certAuthorities = document.querySelectorAll('.cert-authority-field');
+            certAuthorities.forEach(field => {
+                const idx = parseInt(field.dataset.index);
+                if (!portfolioState.certifications[idx]) portfolioState.certifications[idx] = {};
+                portfolioState.certifications[idx].authority = field.value;
+            });
+            const certUrls = document.querySelectorAll('.cert-url-field');
+            certUrls.forEach(field => {
+                const idx = parseInt(field.dataset.index);
+                if (!portfolioState.certifications[idx]) portfolioState.certifications[idx] = {};
+                portfolioState.certifications[idx].websiteUrl = field.value;
+            });
+            const certImages = document.querySelectorAll('.cert-image-field');
+            certImages.forEach(field => {
+                const idx = parseInt(field.dataset.index);
+                if (!portfolioState.certifications[idx]) portfolioState.certifications[idx] = {};
+                portfolioState.certifications[idx].image = field.value;
+            });
+        }
+
+        function addCertification() {
+            saveCertificationsState();
+            portfolioState.certifications.push({
+                title: "",
+                authority: "",
+                websiteUrl: "",
+                image: ""
+            });
+            renderCertificationsEditor();
+        }
+
+        function deleteCertification(idx) {
+            saveCertificationsState();
+            if(confirm('Are you sure you want to delete this certification?')) {
+                portfolioState.certifications.splice(idx, 1);
+                renderCertificationsEditor();
+            }
+        }
+
+        // --- SUBMIT SAVE & IMAGE HANDLERS ---
+
+        // File upload trigger
+        const fileInput = document.getElementById('profile-img-input');
+        fileInput.addEventListener('change', async function() {
+            if (!fileInput.files || fileInput.files.length === 0) return;
+            
+            const file = fileInput.files[0];
+            const formData = new FormData();
+            formData.append('profileImage', file);
+            
+            const statusEl = document.getElementById('upload-status');
+            statusEl.textContent = 'Uploading picture...';
+            statusEl.style.color = 'var(--text-secondary)';
+            
+            try {
+                const response = await fetch('/api/upload-profile', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                if (result.success) {
+                    statusEl.textContent = 'Uploaded successfully!';
+                    statusEl.style.color = 'var(--primary-green)';
+                    // Reload image previews with cache-buster timestamp
+                    document.getElementById('profile-img-preview').src = result.filepath;
+                    showToastNotification('Profile photo uploaded and updated!');
+                } else {
+                    statusEl.textContent = result.message || 'Upload failed.';
+                    statusEl.style.color = 'var(--error-red)';
+                }
+            } catch (err) {
+                statusEl.textContent = 'Network upload error.';
+                statusEl.style.color = 'var(--error-red)';
+            }
+        });
+
+        // Toast feedback
+        function showToastNotification(message) {
+            const toast = document.getElementById('save-toast');
+            document.getElementById('save-toast-msg').textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Save entire state object
+        async function saveAllData() {
+            const saveBtn = document.getElementById('btn-save-all');
+            const saveStatusMsg = document.getElementById('save-status-msg');
+            
+            saveBtn.textContent = 'Saving & Compiling...';
+            saveBtn.disabled = true;
+            saveStatusMsg.textContent = '';
+
+            // Read live values from forms into portfolioState object
+            
+            // Meta & Footer
+            portfolioState.meta.title = document.getElementById('meta-title').value;
+            portfolioState.meta.description = document.getElementById('meta-desc').value;
+            portfolioState.footer.copyright = document.getElementById('footer-copyright').value;
+
+            // Hero
+            portfolioState.hero.subtitle = document.getElementById('hero-subtitle').value;
+            portfolioState.hero.titlePrefix = document.getElementById('hero-title-prefix').value;
+            portfolioState.hero.name = document.getElementById('hero-name').value;
+            portfolioState.hero.description = document.getElementById('hero-desc').value;
+            saveBadgesState();
+
+            // About Text
+            portfolioState.about.title = document.getElementById('about-title').value;
+            portfolioState.about.description = document.getElementById('about-desc').value;
+            
+            // About Stats inputs
+            const numFields = document.querySelectorAll('.stat-number-field');
+            numFields.forEach(field => {
+                const idx = parseInt(field.dataset.index);
+                portfolioState.about.stats[idx].number = field.value;
+            });
+            const titleFields = document.querySelectorAll('.stat-title-field');
+            titleFields.forEach(field => {
+                const idx = parseInt(field.dataset.index);
+                portfolioState.about.stats[idx].title = field.value;
+            });
+            const descFields = document.querySelectorAll('.stat-desc-field');
+            descFields.forEach(field => {
+                const idx = parseInt(field.dataset.index);
+                portfolioState.about.stats[idx].description = field.value;
+            });
+
+            // Skills Title & Icon selects
+            const skillTitles = document.querySelectorAll('.skill-category-title');
+            skillTitles.forEach(field => {
+                const idx = parseInt(field.dataset.index);
+                portfolioState.skills[idx].category = field.value;
+            });
+            const skillIcons = document.querySelectorAll('.skill-icon-select');
+            skillIcons.forEach(field => {
+                const idx = parseInt(field.dataset.index);
+                portfolioState.skills[idx].icon = field.value;
+            });
+
+            // Projects form details
+            const projTitles = document.querySelectorAll('.proj-title-field');
+            projTitles.forEach(field => {
+                const idx = parseInt(field.dataset.index);
+                portfolioState.projects[idx].title = field.value;
+            });
+            const projIcons = document.querySelectorAll('.proj-icon-field');
+            projIcons.forEach(field => {
+                const idx = parseInt(field.dataset.index);
+                portfolioState.projects[idx].icon = field.value;
+            });
+            const projLinks = document.querySelectorAll('.proj-link-field');
+            projLinks.forEach(field => {
+                const idx = parseInt(field.dataset.index);
+                portfolioState.projects[idx].link = field.value;
+            });
+            // Bullets values
+            const projBulletInputs = document.querySelectorAll('.proj-bullet-input');
+            projBulletInputs.forEach(input => {
+                const projIdx = parseInt(input.dataset.proj);
+                const bulletIdx = parseInt(input.dataset.bullet);
+                portfolioState.projects[projIdx].bullets[bulletIdx] = input.value;
+            });
+
+            // Timeline details
+            const tmDates = document.querySelectorAll('.tm-date-field');
+            tmDates.forEach(field => {
+                const idx = parseInt(field.dataset.index);
+                portfolioState.timeline[idx].date = field.value;
+            });
+            const tmTitles = document.querySelectorAll('.tm-title-field');
+            tmTitles.forEach(field => {
+                const idx = parseInt(field.dataset.index);
+                portfolioState.timeline[idx].title = field.value;
+            });
+            const tmSubs = document.querySelectorAll('.tm-sub-field');
+            tmSubs.forEach(field => {
+                const idx = parseInt(field.dataset.index);
+                portfolioState.timeline[idx].subtitle = field.value;
+            });
+            const tmHighs = document.querySelectorAll('.tm-high-field');
+            tmHighs.forEach(field => {
+                const idx = parseInt(field.dataset.index);
+                portfolioState.timeline[idx].highlight = field.value;
+            });
+            // Bullets values
+            const tmBulletInputs = document.querySelectorAll('.tm-bullet-input');
+            tmBulletInputs.forEach(input => {
+                const tmIdx = parseInt(input.dataset.tm);
+                const bulletIdx = parseInt(input.dataset.bullet);
+                portfolioState.timeline[tmIdx].bullets[bulletIdx] = input.value;
+            });
+
+            // Publications details
+            const pubMetas = document.querySelectorAll('.pub-meta-field');
+            pubMetas.forEach(field => {
+                const idx = parseInt(field.dataset.index);
+                portfolioState.publications[idx].meta = field.value;
+            });
+            const pubTitles = document.querySelectorAll('.pub-title-field');
+            pubTitles.forEach(field => {
+                const idx = parseInt(field.dataset.index);
+                portfolioState.publications[idx].title = field.value;
+            });
+            const pubLinks = document.querySelectorAll('.pub-link-field');
+            pubLinks.forEach(field => {
+                const idx = parseInt(field.dataset.index);
+                portfolioState.publications[idx].link = field.value;
+            });
+
+            // Contact
+            portfolioState.contact.description = document.getElementById('contact-desc').value;
+            portfolioState.contact.email = document.getElementById('contact-email').value;
+            portfolioState.contact.phone = document.getElementById('contact-phone').value;
+            portfolioState.contact.location = document.getElementById('contact-location').value;
+            portfolioState.contact.formspreeUrl = document.getElementById('contact-formspree').value;
+            portfolioState.footer.githubUrl = document.getElementById('footer-github').value;
+            portfolioState.footer.linkedinUrl = document.getElementById('footer-linkedin').value;
+
+            // Certifications
+            saveCertificationsState();
+
+            // Submit values to backend REST endpoint
+            try {
+                const response = await fetch('/api/save', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(portfolioState)
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    showToastNotification('Portfolio updated & index.html re-compiled!');
+                    saveStatusMsg.textContent = 'Last compile success at ' + new Date().toLocaleTimeString();
+                    saveStatusMsg.style.color = 'var(--primary-green)';
+                } else {
+                    saveStatusMsg.textContent = 'Error: ' + result.message;
+                    saveStatusMsg.style.color = 'var(--error-red)';
+                }
+            } catch (err) {
+                saveStatusMsg.textContent = 'Save failed. Check if backend is offline.';
+                saveStatusMsg.style.color = 'var(--error-red)';
+            } finally {
+                saveBtn.textContent = 'Save & Compile Site';
+                saveBtn.disabled = false;
+            }
+        }
+
+        // On Load Init
+        window.addEventListener('DOMContentLoaded', fetchPortfolioData);
+    </script>
+</body>
+</html>
